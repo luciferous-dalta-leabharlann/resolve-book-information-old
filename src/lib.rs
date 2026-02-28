@@ -1,4 +1,6 @@
-use worker::{console_log, event, Context, Env, MessageBatch, MessageExt, Result};
+use worker::{
+    console_log, event, Context, Env, MessageBatch, MessageExt, Request, Response, Result,
+};
 
 #[event(queue)]
 async fn fetch(message_batch: MessageBatch<String>, _env: Env, _ctx: Context) -> Result<()> {
@@ -11,4 +13,9 @@ async fn fetch(message_batch: MessageBatch<String>, _env: Env, _ctx: Context) ->
     }
 
     Ok(())
+}
+
+#[event(fetch)]
+async fn fetch_handler(_req: Request, _env: Env, _ctx: Context) -> Result<Response> {
+    Response::empty()
 }
