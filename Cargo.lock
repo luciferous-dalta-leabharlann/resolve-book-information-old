@@ -362,6 +362,8 @@ dependencies = [
 name = "resolve-book-information"
 version = "0.1.0"
 dependencies = [
+ "serde",
+ "serde_json",
  "worker",
  "worker-macros",
 ]
