@@ -1,0 +1,12 @@
+[package]
+name = "resolve-book-information"
+version = "0.1.0"
+edition = "2021"
+authors = ["sinofseven <em.s.00001@gmail.com>"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+worker = { version = "0.7", features = ["queue"] }
+worker-macros = { version = "0.7" }
